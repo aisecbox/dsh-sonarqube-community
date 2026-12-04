@@ -155,20 +155,24 @@ dsh plugin --profile demo add .
 
 Publicar: crea un GitHub Release con un tag `vX.Y.Z` que coincida con la versión
 de `package.json`. El workflow [publish](.github/workflows/publish.yml)
-comprueba el tag, repite los checks y publica en npm con provenance (un
-pre-release va al dist-tag `next`).
+comprueba el tag, repite los checks y publica en npm con provenance usando
+**trusted publishing** (un pre-release va al dist-tag `next`).
 
-Si npm retiene la versión para aprobación (cuenta con 2FA), el CLI la deja en
-staging: aparece el placeholder `0.0.0-stage` y la versión real da 404 hasta que
-un mantenedor la aprueba.
+No hay token de npm implicado: npm canjea el token OIDC del workflow. Para
+habilitarlo, una sola vez por paquete, en npmjs.com → paquete → **Settings** →
+**Trusted publishing** → GitHub Actions:
 
-```sh
-npm stage list
-npm stage approve <stage-id>     # pide el OTP
-```
+| Campo | Valor |
+| --- | --- |
+| Organization or user | `aisecbox` |
+| Repository | `dsh-sonarqube-community` |
+| Workflow filename | `publish.yml` |
+| Environment | *(vacío)* |
 
-o en la web del paquete → **Staged publishes** → **Approve**. Necesita el
-secreto `NPM_TOKEN` (de organización, seleccionado para este repo).
+El workflow ya declara `id-token: write`. Los tokens de npm con bypass de 2FA
+están en retirada para publicar, así que este es el camino soportado; si npm
+retiene una versión para aprobación, aparecerá `0.0.0-stage` y se aprueba en
+**Staged publishes**.
 
 ## Licencia
 

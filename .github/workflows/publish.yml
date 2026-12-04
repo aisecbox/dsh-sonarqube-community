@@ -29,7 +29,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-          registry-url: https://registry.npmjs.org
 
       - name: Tag matches package.json
         env:
@@ -61,16 +60,15 @@ jobs:
             echo "skip=false" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Publish or submit to staging
+      - name: Publish
         if: steps.published.outputs.skip == 'false'
         env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
           IS_PRERELEASE: ${{ github.event.release.prerelease }}
         run: |
-          # `npm stage publish` needs a stage-only token, which this account does
-          # not have: `npm publish` is the right call. If npm holds the version
-          # for approval, the CLI stages it automatically and a maintainer
-          # approves with 2FA (`npm stage approve <id>` or the npm UI).
+          # Trusted publishing: npm exchanges this workflow's OIDC token for a
+          # short-lived credential, so no NPM_TOKEN secret is involved. It needs
+          # a trusted publisher configured on npmjs for this repository and
+          # workflow (Settings -> Trusted publishing).
           if [ "$IS_PRERELEASE" = "true" ]; then
             npm publish --provenance --access public --tag next
           else
