@@ -196,7 +196,14 @@ function qualityGateTool(ctx, config) {
       const failing = conditions.filter((condition) => condition.status === 'ERROR' || condition.status === 'WARN')
       const summary = failing.length === 0
         ? 'Ninguna condición en error ni en aviso.'
-        : failing.map((condition) => `${condition.metric} ${condition.comparator ?? ''} ${condition.errorThreshold ?? condition.warningThreshold ?? ''} (actual ${condition.actualValue ?? '?'}) — ${condition.status}`.replace(/\s+/gu, ' ').trim()).join('\n')
+        : failing.map((condition) => {
+          const metric = condition.metricKey ?? condition.metric ?? '?'
+          const comparator = condition.comparator ?? ''
+          const threshold = condition.errorThreshold ?? condition.warningThreshold ?? condition.period?.value ?? '?'
+          return `${metric} ${comparator} ${threshold} (actual ${condition.actualValue ?? '?'}) — ${condition.status}`
+            .replace(/\s+/gu, ' ')
+            .trim()
+        }).join('\n')
       return { status: String(projectStatus.status ?? 'UNKNOWN'), summary }
     },
   })

@@ -1,6 +1,6 @@
 {
   "name": "@aisecbox/dsh-sonarqube-community",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "SonarQube Community Build analysis for DeepSeek Harness: “Analyze with SonarQube” in the “...” menus, the /sonarqube-analyze command and read-only tools, with the token kept out of configuration.",
   "keywords": [
     "dsh",

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1
+
+- Corrige el resumen del quality gate: usa `metricKey` (la API no devuelve
+  `metric`) y muestra umbral y valor real de cada condición en error.
+
 ## 0.1.0
 
 - Primera versión publicable.
