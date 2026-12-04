@@ -72,6 +72,10 @@ jobs:
               sed -i '/_authToken/d' "$file"
             fi
           done
+          echo "oidc-url: ${ACTIONS_ID_TOKEN_REQUEST_URL:+present}"
+          echo "oidc-token: ${ACTIONS_ID_TOKEN_REQUEST_TOKEN:+present}"
+          echo "registry: $(npm config get registry)"
+          echo "authToken-length: $(npm config get //registry.npmjs.org/:_authToken 2>/dev/null | wc -c)"
 
       - name: Publish
         if: steps.published.outputs.skip == 'false'
