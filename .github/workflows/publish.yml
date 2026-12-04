@@ -29,6 +29,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+          registry-url: https://registry.npmjs.org
 
       - name: Tag matches package.json
         env:
@@ -59,6 +60,18 @@ jobs:
           else
             echo "skip=false" >> "$GITHUB_OUTPUT"
           fi
+
+      - name: Use the OIDC identity, not a token
+        run: |
+          # setup-node writes `//registry.npmjs.org/:_authToken=${NODE_AUTH_TOKEN}`.
+          # npm 11 treats an empty token as "auth configured but missing" and
+          # refuses to fall back to trusted publishing (ENEEDAUTH), so drop the
+          # line. The workflow then exchanges its OIDC token during `npm publish`.
+          for file in "${NPM_CONFIG_USERCONFIG:-}" "$HOME/.npmrc" ".npmrc"; do
+            if [ -n "$file" ] && [ -f "$file" ]; then
+              sed -i '/_authToken/d' "$file"
+            fi
+          done
 
       - name: Publish
         if: steps.published.outputs.skip == 'false'
