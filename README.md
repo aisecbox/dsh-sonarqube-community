@@ -155,9 +155,20 @@ dsh plugin --profile demo add .
 
 Publicar: crea un GitHub Release con un tag `vX.Y.Z` que coincida con la versión
 de `package.json`. El workflow [publish](.github/workflows/publish.yml)
-comprueba el tag, repite los checks y publica en npm con provenance (un
-pre-release va al dist-tag `next`). Necesita el secreto `NPM_TOKEN`: un token
-granular con permiso de escritura sobre `@aisecbox` y bypass de 2FA.
+comprueba el tag, repite los checks y **envía la versión a staging** con
+`npm stage publish` (un pre-release va al dist-tag `next`).
+
+El token de la organización es *stage-only*: puede enviar, no publicar. Un
+mantenedor aprueba con 2FA:
+
+```sh
+npm stage list
+npm stage approve <stage-id>     # pide el OTP
+```
+
+o en la web del paquete → **Staged publishes** → **Approve**. Hasta entonces npm
+muestra el placeholder `0.0.0-stage` y el registro devuelve 404 para la versión.
+Necesita el secreto `NPM_TOKEN` (de organización, seleccionado para este repo).
 
 ## Licencia
 

@@ -28,7 +28,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
           registry-url: https://registry.npmjs.org
 
       - name: Tag matches package.json
@@ -61,14 +61,18 @@ jobs:
             echo "skip=false" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Publish
+      - name: Stage the version for approval
         if: steps.published.outputs.skip == 'false'
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
           IS_PRERELEASE: ${{ github.event.release.prerelease }}
         run: |
+          # The organization's npm token is stage-only: it may submit a version
+          # but not publish it. Staging defers the 2FA proof-of-presence to a
+          # maintainer, who approves with `npm stage approve <id>` or in the npm
+          # UI. The run is green because the submission succeeded.
           if [ "$IS_PRERELEASE" = "true" ]; then
-            npm publish --provenance --tag next
+            npm stage publish --provenance --access public --tag next
           else
-            npm publish --provenance
+            npm stage publish --provenance --access public
           fi
