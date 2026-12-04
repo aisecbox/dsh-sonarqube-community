@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "SonarQube analysis",
+    "description": "Adds “Analyze with SonarQube”, with a sonar-wave icon, to a conversation's and a workspace's “...” menus, plus the /sonarqube-analyze command and read-only tools (quality gate, issues, hotspots and measures). The token is resolved from the DSH credential store or the environment: it never enters configuration, the prompt or the command line.",
+    "detail": "docs/DETAIL.md"
+  }
+}

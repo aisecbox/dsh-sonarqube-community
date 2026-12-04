@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Análisis con SonarQube",
+    "description": "Añade «Analizar con SonarQube», con icono de ondas, al menú «...» de un workspace y de una conversación, además del comando /sonarqube-analyze y de tools de lectura (quality gate, issues, hotspots y medidas). El token se resuelve desde el almacén de credenciales de DSH o el entorno: nunca se guarda en la configuración, no viaja en el prompt y no aparece en la línea de comandos.",
+    "detail": "docs/DETAIL.md"
+  }
+}

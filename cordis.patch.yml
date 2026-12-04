@@ -1,0 +1,15 @@
+# @aisecbox/dsh-sonarqube-community bundle patch: one Host row registering the
+# /sonarqube-analyze command and the read-only SonarQube tools, plus the
+# browser half that adds "Analyze with SonarQube" to the conversation and
+# workspace "..." menus.
+#
+# The row deliberately carries no config: the plugin's Config schema supplies
+# the defaults, and the user's own patch layer adds only what differs (normally
+# `baseUrl` and, if the instance is not shared, `tokenRef`).
+#
+# No credential belongs in this file or in the user's patch. `baseUrl` is not a
+# secret; the token is resolved from the DSH credential store (or the launching
+# environment) through `tokenRef`, a variable NAME, never a value.
+- insert:
+    - id: aisecbox-sonarqube-community
+      name: '@aisecbox/dsh-sonarqube-community'

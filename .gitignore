@@ -1,0 +1,8 @@
+node_modules/
+.DS_Store
+*.tgz
+*.log
+.npm-cache/
+.sonar-user-home/
+.scannerwork/
+.sonar.env
