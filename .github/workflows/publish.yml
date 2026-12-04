@@ -61,18 +61,18 @@ jobs:
             echo "skip=false" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Stage the version for approval
+      - name: Publish or submit to staging
         if: steps.published.outputs.skip == 'false'
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
           IS_PRERELEASE: ${{ github.event.release.prerelease }}
         run: |
-          # The organization's npm token is stage-only: it may submit a version
-          # but not publish it. Staging defers the 2FA proof-of-presence to a
-          # maintainer, who approves with `npm stage approve <id>` or in the npm
-          # UI. The run is green because the submission succeeded.
+          # `npm stage publish` needs a stage-only token, which this account does
+          # not have: `npm publish` is the right call. If npm holds the version
+          # for approval, the CLI stages it automatically and a maintainer
+          # approves with 2FA (`npm stage approve <id>` or the npm UI).
           if [ "$IS_PRERELEASE" = "true" ]; then
-            npm stage publish --provenance --access public --tag next
+            npm publish --provenance --access public --tag next
           else
-            npm stage publish --provenance --access public
+            npm publish --provenance --access public
           fi
